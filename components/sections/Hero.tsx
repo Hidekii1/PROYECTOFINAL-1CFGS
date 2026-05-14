@@ -24,16 +24,16 @@ export default function Hero() {
 
       <div className="relative mx-auto max-w-[1500px] px-4 lg:px-8">
         {/* Headline */}
-        <div className="relative grid gap-6 pt-12 pb-8 lg:grid-cols-12 lg:pt-20">
+        <div className="relative grid gap-6 pt-12 pb-8 lg:grid-cols-12 lg:pt-20 lg:pb-20">
           <div className="relative z-10 lg:col-span-7">
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="display-xxl text-[clamp(3.5rem,11vw,9.5rem)]"
+              className="display-xl text-[clamp(2.8rem,8vw,6.5rem)] leading-none"
             >
-              La nube,<br />
-              <span className="italic text-cobalt">comprensible</span>.
+              El núcleo operativo de <br />
+              <span className="italic text-cobalt">Cloudium Labs</span>.
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -41,8 +41,7 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="mt-7 max-w-xl text-lg leading-relaxed text-ink/80"
             >
-              Cloudium Labs construye software empresarial para gestionar recursos en la nube. Desde Madrid, con cinco sedes en España y
-              <span className="underline decoration-cobalt decoration-2 underline-offset-4"> 412 personas</span> obsesionadas con tu uptime.
+              Diseñando el futuro del software empresarial en la nube. Conecta con nuestros 5 hubs y descubre nuestras oportunidades.
             </motion.p>
 
             <motion.div
@@ -51,12 +50,11 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.7 }}
               className="mt-9 flex flex-wrap items-center gap-3"
             >
-              <Link href="/servicios" data-cursor="Ver plataforma" className="btn-ed btn-ed--lime" data-testid="hero-cta-primary">
-                Descubrir la plataforma
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
+              <Link href="/login" data-cursor="Iniciar Sesión" className="btn-ed btn-ed--lime" data-testid="hero-cta-primary">
+                [ Iniciar Sesión ]
               </Link>
-              <Link href="/contacto" data-cursor="Escribirnos" className="btn-ed btn-ed--ghost" data-testid="hero-cta-secondary">
-                Hablar con un arquitecto
+              <Link href="/carreras" data-cursor="Unirme al equipo" className="btn-ed btn-ed--ghost" data-testid="hero-cta-secondary">
+                [ Unirme al equipo ]
               </Link>
             </motion.div>
           </div>

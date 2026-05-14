@@ -4,12 +4,12 @@ import { useState, useEffect } from "react";
 import useClock from "@/hooks/useClock";
 
 const items = [
-  { k: "ESTADO", v: "TODOS LOS SISTEMAS OPERATIVOS" },
-  { k: "SLA", v: "99,99 %" },
-  { k: "AHORRO MEDIO", v: "38 % EN FACTURA CLOUD" },
-  { k: "CLIENTES", v: "240+ ENTERPRISE" },
+  { k: "ESTADO", v: "SISTEMAS 100% OPERATIVOS" },
   { k: "PLATAFORMA", v: "AWS · GCP · AZURE · EDGE" },
-  { k: "EQUIPO", v: "412 CLOUDIERS" },
+  { k: "EQUIPO", v: "400+ CLOUDIERS" },
+  { k: "MODALIDAD", v: "REMOTO · HÍBRIDO" },
+  { k: "HIRING", v: "SRE · BACKEND · CLOUD ARCHITECTS" },
+  { k: "SEGURIDAD", v: "CERTIFICACIÓN ISO 27001" }
 ];
 
 export default function TickerBar() {
