@@ -78,7 +78,7 @@ export default function LoginPage() {
                 type="submit"
                 className="btn-ed btn-ed--lime w-full justify-center"
               >
-                Entrar al Dashboard
+                [ Iniciar Sesión ]
               </button>
             </div>
           </form>

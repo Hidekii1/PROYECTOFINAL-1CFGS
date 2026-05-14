@@ -21,8 +21,8 @@ export const company = {
 };
 
 export const navLinks = [
+  { label: "Servicios", to: "/servicios" },
   { label: "Compañía", to: "/compania" },
-  { label: "Nuestros Hubs", to: "/hubs" },
   { label: "Carreras", to: "/carreras" },
   { label: "Contacto", to: "/contacto" },
 ];
@@ -133,7 +133,7 @@ export const offices = [
     headcount: 184,
     timezone: "CET",
     coords: { lat: 40.4378, lng: -3.6917 },
-    pos: { x: 540, y: 360 },
+    pos: { x: 460, y: 380 },
     color: "#7c5cff",
     highlight:
       "El cuartel general — producto, ingeniería core, ventas EMEA y operaciones globales.",
@@ -146,7 +146,7 @@ export const offices = [
     headcount: 96,
     timezone: "CET",
     coords: { lat: 41.3851, lng: 2.1734 },
-    pos: { x: 770, y: 290 },
+    pos: { x: 760, y: 310 },
     color: "#22d3ee",
     highlight:
       "Investigación en orquestación distribuida, observabilidad y plataforma de datos.",
@@ -159,7 +159,7 @@ export const offices = [
     headcount: 54,
     timezone: "CET",
     coords: { lat: 39.4699, lng: -0.3763 },
-    pos: { x: 700, y: 430 },
+    pos: { x: 630, y: 440 },
     color: "#ff5cb1",
     highlight:
       "Diseño de producto, sistemas de diseño y experiencias para clientes enterprise.",
@@ -172,7 +172,7 @@ export const offices = [
     headcount: 42,
     timezone: "CET",
     coords: { lat: 37.3886, lng: -5.9823 },
-    pos: { x: 380, y: 560 },
+    pos: { x: 350, y: 570 },
     color: "#c7ff5e",
     highlight:
       "Onboarding, soporte 24/7 y servicios profesionales para LATAM y EMEA-South.",
@@ -185,7 +185,7 @@ export const offices = [
     headcount: 36,
     timezone: "CET",
     coords: { lat: 43.263, lng: -2.935 },
-    pos: { x: 520, y: 200 },
+    pos: { x: 520, y: 180 },
     color: "#ff8a3d",
     highlight: "Laboratorios de seguridad, cumplimiento y crypto-engineering.",
   },
