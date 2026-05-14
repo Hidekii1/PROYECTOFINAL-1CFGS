@@ -1,0 +1,309 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: #f1ece0;
+  --color-foreground: #0b0b10;
+  --color-paper: #f1ece0;
+  --color-cream: #f7f3ea;
+  --color-sand: #e5dcc8;
+  --color-ink: #0b0b10;
+  --color-graphite: #2a2a33;
+  --color-cobalt: #1f2bf7;
+  --color-cobalt2: #0e1ac9;
+  --color-lime: #c6ff3d;
+  --color-coral: #ff4d2e;
+  --color-terracotta: #c2503a;
+
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --letter-spacing-tighter: -0.04em;
+  --letter-spacing-tightest: -0.06em;
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-marquee: marquee 60s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 60s linear infinite;
+  --animate-marquee-fast: marquee 22s linear infinite;
+  --animate-tick: tick 1s steps(1) infinite;
+  --animate-blink: blink 1.2s steps(1) infinite;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes marquee-reverse {
+    0% {
+      transform: translateX(-50%);
+    }
+    100% {
+      transform: translateX(0%);
+    }
+  }
+  @keyframes tick {
+    0%,
+    90%,
+    100% {
+      transform: translateY(0);
+    }
+    45% {
+      transform: translateY(-2px);
+    }
+  }
+  @keyframes blink {
+    0%,
+    50% {
+      opacity: 1;
+    }
+    50.01%,
+    100% {
+      opacity: 0;
+    }
+  }
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  background: #f1ece0;
+  color: #0b0b10;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  font-feature-settings:
+    "ss01" on,
+    "cv11" on;
+}
+
+::selection {
+  background: #c6ff3d;
+  color: #0b0b10;
+}
+
+/* Custom paper scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #e5dcc8;
+}
+::-webkit-scrollbar-thumb {
+  background: #0b0b10;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1f2bf7;
+}
+
+/* Base heading styles */
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: "Instrument Serif", serif;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+
+/* --- Component classes --- */
+
+/* Editorial Display utilities */
+.display-xxl {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+.display-italic {
+  font-style: italic;
+}
+
+.label-mono {
+  font-family: "JetBrains Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+/* Solid blocks */
+.block-card {
+  background: #f7f3ea;
+  border: 1.5px solid #0b0b10;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.block-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 0 #0b0b10;
+}
+.block-card-lime {
+  background: #c6ff3d;
+}
+.block-card-cobalt {
+  background: #1f2bf7;
+  color: white;
+}
+.block-card-coral {
+  background: #ff4d2e;
+  color: white;
+}
+.block-card-ink {
+  background: #0b0b10;
+  color: #f7f3ea;
+}
+
+/* Button (editorial) */
+.btn-ed {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.4rem;
+  border: 1.5px solid #0b0b10;
+  background: #0b0b10;
+  color: #f7f3ea;
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+.btn-ed:hover {
+  background: #1f2bf7;
+  border-color: #1f2bf7;
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 0 #0b0b10;
+}
+.btn-ed--ghost {
+  background: transparent;
+  color: #0b0b10;
+}
+.btn-ed--ghost:hover {
+  background: #c6ff3d;
+  color: #0b0b10;
+  border-color: #0b0b10;
+}
+.btn-ed--lime {
+  background: #c6ff3d;
+  color: #0b0b10;
+}
+.btn-ed--lime:hover {
+  background: #0b0b10;
+  color: #c6ff3d;
+  border-color: #0b0b10;
+}
+
+/* Paper texture */
+.paper-tex {
+  position: relative;
+}
+.paper-tex::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+}
+
+/* Marquee track */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 60s linear infinite;
+}
+.marquee-track-fast {
+  animation: marquee 22s linear infinite;
+}
+
+/* Blueprint grid bg */
+.bp-grid {
+  background-image:
+    linear-gradient(rgba(31, 43, 247, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 43, 247, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Underline link */
+.ed-link {
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+  padding-bottom: 2px;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1.5px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ed-link:hover {
+  background-size: 0% 1.5px;
+  background-position: 100% 100%;
+}
+
+/* Number tag */
+.num-tag {
+  font-family: "Instrument Serif", serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Mobile cursor: hide custom cursor */
+@media (hover: none) {
+  .ed-cursor {
+    display: none !important;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
