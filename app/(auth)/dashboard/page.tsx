@@ -1,4 +1,4 @@
-import { getDashboardMetrics } from "@/app/actions/intranet";
+import { obtenerMetricasDashboard } from "@/app/actions/intranet";
 import DashboardClient from "@/components/intranet/DashboardClient";
 
 export const metadata = {
@@ -8,7 +8,7 @@ export const metadata = {
 
 export default async function DashboardPage() {
 	// Fetch inicial de métricas desde el servidor
-	const metrics = await getDashboardMetrics();
+	const metrics = await obtenerMetricasDashboard();
 
 	return <DashboardClient metrics={metrics} />;
 }

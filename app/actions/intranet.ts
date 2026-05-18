@@ -1,225 +1,372 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import type {
-	DashboardMetrics,
-	Employee,
-	TransactionResult,
+	Empleado,
+	MetricasDashboard,
+	ResultadoTransaccion,
 } from "@/types/intranet";
 
-// URL base de tu API de Node.js / Express / Laravel / etc.
-// Asegúrate de definir NEXT_PUBLIC_API_URL en tu archivo .env.local
 const API_BASE_URL =
 	process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001/api";
 
-export async function loginUser(username: string): Promise<TransactionResult> {
+// ─── LECTURA: Dashboard ──────────────────────────────────────────────────────
+
+export async function obtenerMetricasDashboard(): Promise<MetricasDashboard | null> {
 	try {
-		// Petición real al backend para iniciar sesión.
-		// Nota: En un escenario real deberías pasar también el password.
-		const res = await fetch(`${API_BASE_URL}/login`, {
-			method: "POST",
-			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify({ username }),
-		});
-
-		const data = await res.json();
-
-		if (res.ok) {
-			return {
-				success: true,
-				message: "Login exitoso",
-				data: data, // Aquí el backend debe retornar el token o datos del usuario
-			};
-		} else {
-			return {
-				success: false,
-				message:
-					data.message || "Usuario no encontrado o credenciales inválidas",
-			};
-		}
-	} catch (error) {
-		console.error("Error en loginUser:", error);
-		return {
-			success: false,
-			message:
-				"Error de conexión con el servidor. Verifica que el backend esté encendido.",
-		};
-	}
-}
-
-export async function getDashboardMetrics(): Promise<DashboardMetrics | null> {
-	try {
-		// Petición real para obtener las métricas
-		const res = await fetch(`${API_BASE_URL}/metrics`, { cache: "no-store" });
+		const res = await fetch(`${API_BASE_URL}/dashboard`, { cache: "no-store" });
 
 		if (!res.ok) {
-			throw new Error(`Failed to fetch metrics: ${res.statusText}`);
+			throw new Error(`Error al obtener métricas: ${res.statusText}`);
 		}
 
-		const data = await res.json();
-		return data as DashboardMetrics;
+		const json = await res.json();
+		return json.datos as MetricasDashboard;
 	} catch (error) {
-		console.error("Error fetching dashboard metrics:", error);
+		console.error("Error al obtener métricas del dashboard:", error);
 		return null;
 	}
 }
 
-export async function getEmployees(query?: string): Promise<Employee[]> {
-	try {
-		// Petición real para obtener la lista de empleados
-		// Si hay 'query', se pasa como parámetro de búsqueda al backend
-		const url = query
-			? `${API_BASE_URL}/employees?search=${encodeURIComponent(query)}`
-			: `${API_BASE_URL}/employees`;
+// ─── LECTURA: Empleados ──────────────────────────────────────────────────────
 
-		const res = await fetch(url, { cache: "no-store" });
+export async function obtenerEmpleados(): Promise<Empleado[]> {
+	try {
+		const res = await fetch(`${API_BASE_URL}/empleados`, { cache: "no-store" });
 
 		if (!res.ok) {
-			throw new Error(`Failed to fetch employees: ${res.statusText}`);
+			throw new Error(`Error al obtener empleados: ${res.statusText}`);
 		}
 
-		const data = await res.json();
-		return data as Employee[];
+		const json = await res.json();
+		return (json.datos ?? []) as Empleado[];
 	} catch (error) {
-		console.error("Error fetching employees:", error);
+		console.error("Error al obtener empleados:", error);
 		return [];
 	}
 }
 
-export async function hireEmployee(
-	formData: FormData,
-): Promise<TransactionResult> {
+// ─── LECTURA: Consultas Avanzadas ────────────────────────────────────────────
+
+export async function obtenerConsultaAvanzada(
+	tipo: string,
+): Promise<unknown[]> {
 	try {
-		const employeeData = {
-			name: formData.get("name"),
-			username: formData.get("username"),
-			salary: Number(formData.get("salary")),
-			department: formData.get("department"),
-		};
-
-		// Validación básica en frontend/servidor intermedio
-		if (
-			!employeeData.name ||
-			!employeeData.username ||
-			!employeeData.salary ||
-			!employeeData.department
-		) {
-			return { success: false, message: "Todos los campos son obligatorios" };
-		}
-
-		// Petición real POST al backend para crear empleado
-		const res = await fetch(`${API_BASE_URL}/employees`, {
-			method: "POST",
-			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify(employeeData),
+		const res = await fetch(`${API_BASE_URL}/consultas/${tipo}`, {
+			cache: "no-store",
 		});
 
-		const data = await res.json();
+		if (!res.ok) {
+			throw new Error(`Error al ejecutar consulta: ${res.statusText}`);
+		}
+
+		const json = await res.json();
+		return (json.datos ?? []) as unknown[];
+	} catch (error) {
+		console.error("Error en consulta avanzada:", error);
+		return [];
+	}
+}
+
+// ─── LECTURA: Login ──────────────────────────────────────────────────────────
+
+export async function iniciarSesion(
+	username: string,
+	password: string,
+): Promise<ResultadoTransaccion> {
+	try {
+		const res = await fetch(`${API_BASE_URL}/login`, {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ username, password }),
+		});
+
+		const json = await res.json();
+
+		if (res.ok && json.exito) {
+			const cookieStore = await cookies();
+			cookieStore.set("session", JSON.stringify(json.usuario), {
+				httpOnly: true,
+				secure: process.env.NODE_ENV === "production",
+				sameSite: "lax",
+				maxAge: 60 * 60 * 8, // 8 horas
+				path: "/",
+			});
+			return { success: true, message: "Login exitoso", data: json.usuario };
+		}
+		return {
+			success: false,
+			message: json.mensaje || "Credenciales inválidas.",
+		};
+	} catch (error) {
+		console.error("Error en iniciarSesion:", error);
+		return {
+			success: false,
+			message: "Error de conexión con el servidor. Verifica que el backend esté encendido.",
+		};
+	}
+}
+
+export async function cerrarSesion(): Promise<void> {
+	const cookieStore = await cookies();
+	cookieStore.delete("session");
+}
+
+// ─── TRANSACCIÓN 1: Contratar Empleado ───────────────────────────────────────
+
+export async function contratarEmpleado(
+	formData: FormData,
+): Promise<ResultadoTransaccion> {
+	try {
+		const datosEmpleado = {
+			nombre: formData.get("nombre"),
+			apellidos: formData.get("apellidos"),
+			dni: formData.get("dni"),
+			email: formData.get("email_corporativo"),
+			username: formData.get("username"),
+			password_hash: "hash_temporal_generado",
+			rol: "EMPLEADO",
+			id_departamento: Number(formData.get("id_departamento")),
+			id_puesto: Number(formData.get("id_puesto")),
+			salario: 25000,
+		};
+
+		if (
+			!datosEmpleado.nombre ||
+			!datosEmpleado.apellidos ||
+			!datosEmpleado.dni ||
+			!datosEmpleado.email ||
+			!datosEmpleado.username ||
+			!datosEmpleado.id_departamento ||
+			!datosEmpleado.id_puesto
+		) {
+			return { success: false, message: "Todos los campos son obligatorios." };
+		}
+
+		const res = await fetch(`${API_BASE_URL}/transaccion/contratar`, {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ datosEmpleado, id_admin: 1 }),
+		});
+
+		const json = await res.json();
+
+		if (!res.ok) {
+			return {
+				success: false,
+				message: json.mensaje || json.error || "Error al contratar.",
+			};
+		}
+
+		revalidatePath("/intranet");
+		return {
+			success: true,
+			message: `Empleado ${datosEmpleado.nombre} ${datosEmpleado.apellidos} contratado exitosamente.`,
+		};
+	} catch (error) {
+		console.error("Error en contratarEmpleado:", error);
+		return { success: false, message: "Error de conexión con el servidor." };
+	}
+}
+
+// ─── TRANSACCIÓN 2: Despedir Empleado ────────────────────────────────────────
+
+export async function despedirEmpleado(
+	formData: FormData,
+): Promise<ResultadoTransaccion> {
+	try {
+		const id_empleado = Number(formData.get("id_empleado"));
+
+		if (!id_empleado) {
+			return { success: false, message: "ID de empleado requerido." };
+		}
+
+		const res = await fetch(`${API_BASE_URL}/transaccion/despedir`, {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ id_empleado, id_admin: 1 }),
+		});
+
+		const json = await res.json();
+
+		if (!res.ok) {
+			return {
+				success: false,
+				message: json.mensaje || json.error || "Error al despedir.",
+			};
+		}
+
+		revalidatePath("/intranet");
+		return { success: true, message: json.mensaje };
+	} catch (error) {
+		console.error("Error en despedirEmpleado:", error);
+		return { success: false, message: "Error de conexión con el servidor." };
+	}
+}
+
+// ─── TRANSACCIÓN 3: Transferir Departamento ──────────────────────────────────
+
+export async function transferirEmpleado(
+	formData: FormData,
+): Promise<ResultadoTransaccion> {
+	try {
+		const id_empleado = Number(formData.get("id_empleado"));
+		const id_nuevo_departamento = Number(formData.get("id_departamento"));
+
+		if (!id_empleado || !id_nuevo_departamento) {
+			return {
+				success: false,
+				message: "ID de empleado y nuevo departamento requeridos.",
+			};
+		}
+
+		const res = await fetch(`${API_BASE_URL}/transaccion/transferir`, {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ id_empleado, id_nuevo_departamento, id_admin: 1 }),
+		});
+
+		const json = await res.json();
+
+		if (!res.ok) {
+			return {
+				success: false,
+				message: json.mensaje || json.error || "Error al transferir.",
+			};
+		}
+
+		revalidatePath("/intranet");
+		return { success: true, message: json.mensaje };
+	} catch (error) {
+		console.error("Error en transferirEmpleado:", error);
+		return { success: false, message: "Error de conexión con el servidor." };
+	}
+}
+
+// ─── TRANSACCIÓN 4: Cerrar Proyecto ─────────────────────────────────────────
+
+export async function cerrarProyecto(
+	formData: FormData,
+): Promise<ResultadoTransaccion> {
+	try {
+		const id_proyecto = Number(formData.get("id_proyecto"));
+
+		if (!id_proyecto) {
+			return { success: false, message: "ID de proyecto requerido." };
+		}
+
+		const res = await fetch(`${API_BASE_URL}/transaccion/cerrar-proyecto`, {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ id_proyecto, id_admin: 1 }),
+		});
+
+		const json = await res.json();
+
+		if (!res.ok) {
+			return {
+				success: false,
+				message: json.mensaje || json.error || "Error al cerrar proyecto.",
+			};
+		}
+
+		revalidatePath("/intranet");
+		return { success: true, message: json.mensaje };
+	} catch (error) {
+		console.error("Error en cerrarProyecto:", error);
+		return { success: false, message: "Error de conexión con el servidor." };
+	}
+}
+
+// ─── TRANSACCIÓN 5: Baja Temporal ────────────────────────────────────────────
+
+export async function bajaTemporal(
+	formData: FormData,
+): Promise<ResultadoTransaccion> {
+	try {
+		const id_empleado = Number(formData.get("id_empleado"));
+
+		if (!id_empleado) {
+			return { success: false, message: "ID de empleado requerido." };
+		}
+
+		const res = await fetch(`${API_BASE_URL}/transaccion/baja-temporal`, {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ id_empleado, id_admin: 1 }),
+		});
+
+		const json = await res.json();
 
 		if (!res.ok) {
 			return {
 				success: false,
 				message:
-					data.message || "Error al procesar la contratación en el servidor.",
+					json.mensaje || json.error || "Error al aplicar baja temporal.",
 			};
 		}
 
-		revalidatePath("/intranet/directory"); // Revalidar todas las rutas de la intranet para actualizar vistas
-
-		return {
-			success: true,
-			message: `Empleado ${employeeData.name} contratado exitosamente.`,
-			data: data,
-		};
+		revalidatePath("/intranet");
+		return { success: true, message: json.mensaje };
 	} catch (error) {
-		console.error("Error en hireEmployee:", error);
-		return {
-			success: false,
-			message: "Error de conexión. Verifica que el backend esté encendido.",
-		};
+		console.error("Error en bajaTemporal:", error);
+		return { success: false, message: "Error de conexión con el servidor." };
 	}
 }
 
-export async function transferEmployee(
+// ─── TRANSACCIÓN 6: Sustitución de Hardware ──────────────────────────────────
+
+export async function sustitucionHardware(
 	formData: FormData,
-): Promise<TransactionResult> {
+): Promise<ResultadoTransaccion> {
 	try {
-		const employeeId = formData.get("employeeId");
-		const newDepartment = formData.get("newDepartment");
+		const id_incidencia = Number(formData.get("id_incidencia"));
+		const id_empleado = Number(formData.get("id_empleado"));
+		const id_equipo_viejo = Number(formData.get("id_equipo_viejo"));
+		const id_equipo_nuevo_stock = Number(formData.get("id_equipo_nuevo_stock"));
+		const resolucion = formData.get("resolucion") as string;
 
-		if (!employeeId || !newDepartment) {
-			return {
-				success: false,
-				message: "ID de empleado y nuevo departamento requeridos",
-			};
+		if (
+			!id_incidencia ||
+			!id_empleado ||
+			!id_equipo_viejo ||
+			!id_equipo_nuevo_stock ||
+			!resolucion
+		) {
+			return { success: false, message: "Todos los campos son obligatorios." };
 		}
 
-		// Petición real PUT al backend para transferir (actualizar) empleado
-		const res = await fetch(
-			`${API_BASE_URL}/employees/${employeeId}/transfer`,
-			{
-				method: "PUT",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({ department: newDepartment }),
-			},
-		);
-
-		const data = await res.json();
-
-		if (!res.ok) {
-			return {
-				success: false,
-				message: data.message || "Error al transferir el empleado.",
-			};
-		}
-
-		revalidatePath("/intranet/directory");
-
-		return {
-			success: true,
-			message: `Empleado transferido al departamento de ${newDepartment} exitosamente.`,
-		};
-	} catch (error) {
-		console.error("Error en transferEmployee:", error);
-		return {
-			success: false,
-			message: "Error de conexión con el servidor backend.",
-		};
-	}
-}
-
-export async function terminateEmployee(
-	formData: FormData,
-): Promise<TransactionResult> {
-	try {
-		const employeeId = formData.get("employeeId");
-
-		if (!employeeId) {
-			return { success: false, message: "ID de empleado requerido" };
-		}
-
-		// Petición real DELETE al backend
-		const res = await fetch(`${API_BASE_URL}/employees/${employeeId}`, {
-			method: "DELETE",
+		const res = await fetch(`${API_BASE_URL}/transaccion/sustituir-hardware`, {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({
+				id_incidencia,
+				id_empleado,
+				id_equipo_viejo,
+				id_equipo_nuevo_stock,
+				resolucion,
+				id_admin: 1,
+			}),
 		});
 
-		const data = await res.json();
+		const json = await res.json();
 
 		if (!res.ok) {
 			return {
 				success: false,
-				message: data.message || "Error al dar de baja al empleado.",
+				message: json.mensaje || json.error || "Error al sustituir hardware.",
 			};
 		}
 
-		revalidatePath("/intranet/directory");
-
-		return { success: true, message: "Empleado dado de baja exitosamente." };
+		revalidatePath("/intranet");
+		return { success: true, message: json.mensaje };
 	} catch (error) {
-		console.error("Error en terminateEmployee:", error);
-		return {
-			success: false,
-			message: "Error de conexión con el servidor backend.",
-		};
+		console.error("Error en sustitucionHardware:", error);
+		return { success: false, message: "Error de conexión con el servidor." };
 	}
 }
+
+// ─── Alias de compatibilidad (usado en TerminateForm) ────────────────────────
+
+export const darDeBajaEmpleado = despedirEmpleado;

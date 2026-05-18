@@ -1,35 +1,39 @@
-export interface Employee {
-	id: string;
-	name: string;
-	username: string;
-	email: string;
-	salary: number;
-	department: string;
-	status: "Activo" | "Baja";
-	hireDate: string;
+export interface Empleado {
+  id_empleado: number;
+  dni?: string;
+  nombre: string;
+  apellidos: string;
+  email_corporativo?: string;
+  username?: string;
+  id_departamento?: number | null;
+  id_puesto?: number | null;
+  fecha_contratacion?: string;
+  estado?: "ACTIVO" | "BAJA_TEMPORAL" | "DESPEDIDO";
+  departamento?: string;
+  puesto?: string;
 }
 
-export interface Department {
-	id: string;
-	name: string;
-	manager?: string;
-	employeeCount?: number;
+export interface Departamento {
+  id: string;
+  nombre: string;
+  responsable?: string;
+  totalEmpleados?: number;
 }
 
-export interface TransactionResult<T = unknown> {
-	success: boolean;
-	message: string;
-	data?: T;
+export interface ResultadoTransaccion<T = unknown> {
+  success: boolean;
+  message: string;
+  data?: T;
 }
 
-export interface LoginCredentials {
-	username: string;
-	password?: string; // In a real scenario, handle this securely
+export interface CredencialesLogin {
+  username: string;
+  password?: string; // En un escenario real, manejar esto de forma segura
 }
 
-export interface DashboardMetrics {
-	totalEmployees: number;
-	activeEmployees: number;
-	totalDepartments: number;
-	averageSalary: number;
+export interface MetricasDashboard {
+  total_empleados: number;
+  proyectos_activos: number;
+  tickets_abiertos: number;
+  equipos_en_reparacion: number;
 }

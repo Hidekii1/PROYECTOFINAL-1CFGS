@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { loginUser } from "@/app/actions/intranet";
+import { iniciarSesion } from "@/app/actions/intranet";
 
 export default function LoginClient() {
 	const [username, setUsername] = useState("");
@@ -13,21 +13,20 @@ export default function LoginClient() {
 	const [error, setError] = useState<string | null>(null);
 	const router = useRouter();
 
-	const handleSubmit = async (e: React.FormEvent) => {
+	const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
 		setIsLoading(true);
 		setError(null);
 
 		try {
-			const result = await loginUser(username); // En un caso real, pasarías username y password
+			const result = await iniciarSesion(username, password);
 
 			if (result.success) {
-				// Redirigir al dashboard en caso de éxito
-				router.push("/intranet/dashboard");
+				router.push("/dashboard");
 			} else {
 				setError(result.message);
 			}
-		} catch (err) {
+		} catch {
 			setError("Ocurrió un error inesperado. Por favor, intenta de nuevo.");
 		} finally {
 			setIsLoading(false);
