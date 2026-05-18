@@ -80,7 +80,7 @@ function WireServer({ pointer }: { pointer: MutableRefObject<{ x: number; y: num
 
   return h(
     'group',
-    { ref: group, position: [2.8, -0.2, 0], scale: 0.95 },
+    { ref: group, position: [0, 0, 0], scale: 0.95 },
     h('group', null, ...slabMeshes),
     h('group', { ref: ring }, ...orbiters),
     // Wire rings

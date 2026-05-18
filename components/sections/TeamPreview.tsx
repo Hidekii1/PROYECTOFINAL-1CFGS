@@ -9,17 +9,17 @@ export default function TeamPreview() {
   return (
     <section className="relative border-b border-ink py-20 lg:py-28" data-testid="team-preview-section">
       <div className="mx-auto max-w-[1500px] px-4 lg:px-8">
-        <div className="flex items-end justify-between gap-6">
-          <div>
-            <div className="label-mono text-ink/60">— 06 / Personas</div>
-            <h2 className="mt-3 display-xxl text-[clamp(2.6rem,6.5vw,5.5rem)]">
-              412 <span className="italic text-cobalt">Cloudiers</span>.<br />
-              Cinco códigos postales.
+        <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
+          <div className="max-w-2xl">
+            <div className="label-mono text-ink/60">— Sobre Nosotros</div>
+            <h2 className="mt-3 display-xxl text-[clamp(2.6rem,6.5vw,5.5rem)] leading-none">
+              Ocho años creando tecnología.<br />
+              <span className="italic text-cobalt">400 mentes</span> haciéndolo posible.
             </h2>
+            <p className="mt-6 text-lg leading-relaxed text-ink/80">
+              Nos dedicamos al desarrollo de software empresarial avanzado para la gestión de recursos en la nube priorizando la calidad técnica.
+            </p>
           </div>
-          <Link href="/equipo" data-cursor="Ver equipo" className="hidden sm:inline-flex items-center gap-2 ed-link text-sm">
-            Conocer al equipo →
-          </Link>
         </div>
 
         <div className="mt-12 grid gap-px border border-ink bg-ink sm:grid-cols-2 lg:grid-cols-4">

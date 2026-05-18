@@ -1,23 +1,23 @@
 import Hero from "@/components/sections/Hero";
-import Services from "@/components/sections/Services";
 import OfficesPreview from "@/components/sections/OfficesPreview";
 import Stats from "@/components/sections/Stats";
-import Testimonials from "@/components/sections/Testimonials";
 import TeamPreview from "@/components/sections/TeamPreview";
 import CareersPreview from "@/components/sections/CareersPreview";
 import ContactCta from "@/components/sections/ContactCta";
+import ParallaxWrapper from "@/components/transitions/ParallaxWrapper";
 
 export default function Home() {
   return (
-    <>
+    <ParallaxWrapper>
+      {/* El primer hijo (Hero) quedará fijo al fondo y hará el efecto parallax de escalado/fade */}
       <Hero />
-      <Services />
-      <OfficesPreview />
+      
+      {/* El resto de componentes (hijos del 1 en adelante) subirán tapando al Hero */}
       <Stats />
-      <Testimonials />
+      <OfficesPreview />
       <TeamPreview />
       <CareersPreview />
       <ContactCta />
-    </>
+    </ParallaxWrapper>
   );
 }

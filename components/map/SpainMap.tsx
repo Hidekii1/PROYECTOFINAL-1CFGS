@@ -4,12 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { offices } from "@/data/site";
 import { FiArrowUpRight } from "react-icons/fi";
-
-// Stylized blueprint of Spain in 0 0 1000 800 viewBox.
-const SPAIN_PATH =
-  "M 220 320 Q 200 280 240 250 Q 270 220 320 215 Q 360 200 410 195 Q 470 170 520 175 Q 580 175 620 200 Q 680 210 720 235 Q 770 248 810 270 Q 860 295 870 340 Q 880 380 855 415 Q 855 460 820 495 Q 790 530 740 555 Q 690 590 620 605 Q 550 625 470 620 Q 400 615 340 595 Q 280 575 240 540 Q 210 500 215 460 Q 205 420 210 380 Q 215 350 220 320 Z";
-const BALEARES =
-  "M 850 450 Q 858 442 868 448 Q 878 452 875 462 Q 872 470 862 470 Q 850 470 850 450 Z M 890 470 Q 898 462 906 468 Q 912 476 904 482 Q 894 484 890 470 Z";
+import SpainAndBaleares from "@/public/spainandbaleares.svg";
 
 export default function SpainMap({
   height = "h-[560px]",
@@ -82,25 +77,11 @@ export default function SpainMap({
         </defs>
 
         {/* Spain outline */}
-        <motion.path
-          d={SPAIN_PATH}
-          fill="url(#hatch)"
-          stroke="#0B0B10"
-          strokeWidth="2.2"
-          fillOpacity="0.35"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 2.2, ease: "easeInOut" }}
-        />
-        <motion.path
-          d={BALEARES}
-          fill="url(#hatch)"
-          stroke="#0B0B10"
-          strokeWidth="2"
-          fillOpacity="0.35"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 0.6 }}
+        <image
+          href={typeof SpainAndBaleares === "string" ? SpainAndBaleares : SpainAndBaleares?.src || "/spainandbaleares.svg"}
+          width="1000"
+          height="800"
+          opacity="0.35"
         />
 
         {/* Connection lines from Madrid */}

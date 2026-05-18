@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import TickerBar from "@/components/layout/TickerBar";
 import EdCursor from "@/components/layout/EdCursor";
 import ScrollToTop from "@/components/layout/ScrollToTop";
+import PageTransition from "@/components/transitions/PageTransition";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -40,7 +41,9 @@ export default function RootLayout({
           <TickerBar />
           <Navbar />
           <main className="relative">
-            {children}
+            <PageTransition>
+              {children}
+            </PageTransition>
           </main>
           <Footer />
         </div>

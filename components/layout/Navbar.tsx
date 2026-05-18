@@ -83,12 +83,12 @@ export default function Navbar() {
         {/* CTA */}
         <div className="hidden md:flex items-stretch border-l border-ink/15">
           <Link
-            href="/contacto"
-            data-cursor="Contactar"
+            href="/login"
+            data-cursor="Acceso Intranet"
             className="flex items-center gap-2 bg-cobalt px-5 text-sm font-medium text-white transition hover:bg-ink"
-            data-testid="cta-nav-contact"
+            data-testid="cta-nav-login"
           >
-            Hablar con ventas
+            [ Acceso Intranet ]
             <svg
               width="14"
               height="14"
@@ -145,11 +145,11 @@ export default function Navbar() {
                 );
               })}
               <Link
-                href="/contacto"
+                href="/login"
                 onClick={() => setOpen(false)}
                 className="flex items-center justify-center gap-2 bg-cobalt px-5 py-4 text-white"
               >
-                Hablar con ventas →
+                [ Acceso Intranet ]
               </Link>
             </div>
           </motion.nav>

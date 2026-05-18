@@ -2,10 +2,11 @@
 
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { team, milestones } from '@/data/site';
+import SpainMap from '@/components/map/SpainMap';
+import { offices, team, milestones } from '@/data/site';
 import ContactCta from '@/components/sections/ContactCta';
 
-export default function EquipoPage() {
+export default function CompaniaPage() {
   const cities = useMemo(() => ['Todas', ...Array.from(new Set(team.map((t) => t.city)))], []);
   const [city, setCity] = useState('Todas');
   const filtered = team.filter((t) => city === 'Todas' || t.city === city);
@@ -15,17 +16,23 @@ export default function EquipoPage() {
       <section className="relative border-b border-ink py-20 lg:py-28">
         <div className="mx-auto max-w-[1500px] px-4 lg:px-8">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-8">
-              <div className="label-mono text-ink/60">— Capítulo 03 / Personas</div>
+            <div className="lg:col-span-7">
+              <div className="label-mono text-ink/60">— Capítulo 02 / Compañía</div>
               <h1 className="mt-3 display-xxl text-[clamp(3rem,9vw,8rem)]">
-                Los rostros<br />
-                <span className="italic text-cobalt">detrás de la nube</span>.
+                Nuestras sedes<br />
+                <span className="italic text-cobalt">y nuestra gente</span>.
               </h1>
             </div>
-            <p className="lg:col-span-4 text-base leading-relaxed text-ink/75">
-              Conoce a algunas de las personas que sostienen Cloudium día a día. Filtra por sede para asomarte a cada equipo.
+            <p className="lg:col-span-5 text-base leading-relaxed text-ink/75">
+              Desde 2017 hemos crecido por ciudades, no por países. Cada sede tiene su personalidad y su rol, y detrás de ellas están las personas que sostienen Cloudium día a día.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="relative border-b border-ink py-12">
+        <div className="mx-auto max-w-[1500px] px-4 lg:px-8">
+          <SpainMap height="h-[700px]" />
         </div>
       </section>
 
