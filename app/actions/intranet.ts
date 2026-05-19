@@ -368,6 +368,277 @@ export async function sustitucionHardware(
   }
 }
 
+// ─── TRANSACCIÓN 7: Aumento de Salario ───────────────────────────────────────
+
+export async function aumentoSalario(
+	formData: FormData,
+): Promise<ResultadoTransaccion> {
+	try {
+		const id_empleado = Number(formData.get("id_empleado"));
+		const nuevo_salario = Number(formData.get("nuevo_salario"));
+		const motivo = formData.get("motivo") as string;
+
+		if (!id_empleado || !nuevo_salario || !motivo) {
+			return { success: false, message: "Todos los campos son obligatorios." };
+		}
+
+		const res = await fetch(`${API_BASE_URL}/transaccion/aumento-salario`, {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ id_empleado, nuevo_salario, motivo, id_admin: 1 }),
+		});
+
+		const json = await res.json();
+
+		if (!res.ok) {
+			return { success: false, message: json.mensaje || json.error || "Error al actualizar salario." };
+		}
+
+		revalidatePath("/intranet");
+		return { success: true, message: json.mensaje };
+	} catch (error) {
+		console.error("Error en aumentoSalario:", error);
+		return { success: false, message: "Error de conexión con el servidor." };
+	}
+}
+
+// ─── TRANSACCIÓN 8: Inscripción a Curso ──────────────────────────────────────
+
+export async function inscripcionCurso(
+	formData: FormData,
+): Promise<ResultadoTransaccion> {
+	try {
+		const id_empleado = Number(formData.get("id_empleado"));
+		const id_curso = Number(formData.get("id_curso"));
+		const coste_curso = Number(formData.get("coste_curso"));
+		const id_departamento = Number(formData.get("id_departamento"));
+
+		if (!id_empleado || !id_curso || !coste_curso || !id_departamento) {
+			return { success: false, message: "Todos los campos son obligatorios." };
+		}
+
+		const res = await fetch(`${API_BASE_URL}/transaccion/inscripcion-curso`, {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ id_empleado, id_curso, coste_curso, id_departamento, id_admin: 1 }),
+		});
+
+		const json = await res.json();
+
+		if (!res.ok) {
+			return { success: false, message: json.mensaje || json.error || "Error en inscripción." };
+		}
+
+		revalidatePath("/intranet");
+		return { success: true, message: json.mensaje };
+	} catch (error) {
+		console.error("Error en inscripcionCurso:", error);
+		return { success: false, message: "Error de conexión con el servidor." };
+	}
+}
+
+// ─── TRANSACCIÓN 9: Promoción de Puesto ─────────────────────────────────────
+
+export async function promocionPuesto(
+	formData: FormData,
+): Promise<ResultadoTransaccion> {
+	try {
+		const id_empleado = Number(formData.get("id_empleado"));
+		const id_nuevo_puesto = Number(formData.get("id_nuevo_puesto"));
+		const nuevo_rol_sistema = formData.get("nuevo_rol_sistema") as string;
+
+		if (!id_empleado || !id_nuevo_puesto || !nuevo_rol_sistema) {
+			return { success: false, message: "Todos los campos son obligatorios." };
+		}
+
+		const res = await fetch(`${API_BASE_URL}/transaccion/promocion`, {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ id_empleado, id_nuevo_puesto, nuevo_rol_sistema, id_admin: 1 }),
+		});
+
+		const json = await res.json();
+
+		if (!res.ok) {
+			return { success: false, message: json.mensaje || json.error || "Error en promoción." };
+		}
+
+		revalidatePath("/intranet");
+		return { success: true, message: json.mensaje };
+	} catch (error) {
+		console.error("Error en promocionPuesto:", error);
+		return { success: false, message: "Error de conexión con el servidor." };
+	}
+}
+
+// ─── TRANSACCIÓN 10: Cancelar Proyecto ───────────────────────────────────────
+
+export async function cancelarProyecto(
+	formData: FormData,
+): Promise<ResultadoTransaccion> {
+	try {
+		const id_proyecto = Number(formData.get("id_proyecto"));
+		const id_departamento_responsable = Number(formData.get("id_departamento_responsable"));
+		const presupuesto_asignado = Number(formData.get("presupuesto_asignado"));
+
+		if (!id_proyecto || !id_departamento_responsable || !presupuesto_asignado) {
+			return { success: false, message: "Todos los campos son obligatorios." };
+		}
+
+		const res = await fetch(`${API_BASE_URL}/transaccion/cancelar-proyecto`, {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ id_proyecto, id_departamento_responsable, presupuesto_asignado, id_admin: 1 }),
+		});
+
+		const json = await res.json();
+
+		if (!res.ok) {
+			return { success: false, message: json.mensaje || json.error || "Error al cancelar proyecto." };
+		}
+
+		revalidatePath("/intranet");
+		return { success: true, message: json.mensaje };
+	} catch (error) {
+		console.error("Error en cancelarProyecto:", error);
+		return { success: false, message: "Error de conexión con el servidor." };
+	}
+}
+
+// ─── TRANSACCIÓN 11: Reactivar Empleado ─────────────────────────────────────
+
+export async function reactivarEmpleado(
+	formData: FormData,
+): Promise<ResultadoTransaccion> {
+	try {
+		const id_empleado = Number(formData.get("id_empleado"));
+
+		if (!id_empleado) {
+			return { success: false, message: "ID de empleado requerido." };
+		}
+
+		const res = await fetch(`${API_BASE_URL}/transaccion/reactivar`, {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ id_empleado, id_admin: 1 }),
+		});
+
+		const json = await res.json();
+
+		if (!res.ok) {
+			return { success: false, message: json.mensaje || json.error || "Error al reactivar." };
+		}
+
+		revalidatePath("/intranet");
+		return { success: true, message: json.mensaje };
+	} catch (error) {
+		console.error("Error en reactivarEmpleado:", error);
+		return { success: false, message: "Error de conexión con el servidor." };
+	}
+}
+
+// ─── TRANSACCIÓN 12: Asignar Empleado a Proyecto ────────────────────────────
+
+export async function asignarProyecto(
+	formData: FormData,
+): Promise<ResultadoTransaccion> {
+	try {
+		const id_empleado = Number(formData.get("id_empleado"));
+		const id_proyecto = Number(formData.get("id_proyecto"));
+		const rol_proyecto = formData.get("rol_proyecto") as string;
+
+		if (!id_empleado || !id_proyecto || !rol_proyecto) {
+			return { success: false, message: "Todos los campos son obligatorios." };
+		}
+
+		const res = await fetch(`${API_BASE_URL}/transaccion/asignar-proyecto`, {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ id_empleado, id_proyecto, rol_proyecto, id_admin: 1 }),
+		});
+
+		const json = await res.json();
+
+		if (!res.ok) {
+			return { success: false, message: json.mensaje || json.error || "Error al asignar." };
+		}
+
+		revalidatePath("/intranet");
+		return { success: true, message: json.mensaje };
+	} catch (error) {
+		console.error("Error en asignarProyecto:", error);
+		return { success: false, message: "Error de conexión con el servidor." };
+	}
+}
+
+// ─── TRANSACCIÓN 13: Abrir Incidencia ────────────────────────────────────────
+
+export async function abrirIncidencia(
+	formData: FormData,
+): Promise<ResultadoTransaccion> {
+	try {
+		const id_empleado = Number(formData.get("id_empleado"));
+		const id_equipo = Number(formData.get("id_equipo"));
+		const descripcion = formData.get("descripcion") as string;
+		const prioridad = formData.get("prioridad") as string;
+
+		if (!id_empleado || !id_equipo || !descripcion || !prioridad) {
+			return { success: false, message: "Todos los campos son obligatorios." };
+		}
+
+		const res = await fetch(`${API_BASE_URL}/transaccion/abrir-incidencia`, {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ id_empleado, id_equipo, descripcion, prioridad, id_admin: 1 }),
+		});
+
+		const json = await res.json();
+
+		if (!res.ok) {
+			return { success: false, message: json.mensaje || json.error || "Error al abrir incidencia." };
+		}
+
+		revalidatePath("/intranet");
+		return { success: true, message: json.mensaje };
+	} catch (error) {
+		console.error("Error en abrirIncidencia:", error);
+		return { success: false, message: "Error de conexión con el servidor." };
+	}
+}
+
+// ─── TRANSACCIÓN 14: Reabrir Incidencia ──────────────────────────────────────
+
+export async function reabrirIncidencia(
+	formData: FormData,
+): Promise<ResultadoTransaccion> {
+	try {
+		const id_incidencia = Number(formData.get("id_incidencia"));
+		const motivo_reapertura = formData.get("motivo_reapertura") as string;
+
+		if (!id_incidencia || !motivo_reapertura) {
+			return { success: false, message: "Todos los campos son obligatorios." };
+		}
+
+		const res = await fetch(`${API_BASE_URL}/transaccion/reabrir-incidencia`, {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ id_incidencia, motivo_reapertura, id_admin: 1 }),
+		});
+
+		const json = await res.json();
+
+		if (!res.ok) {
+			return { success: false, message: json.mensaje || json.error || "Error al reabrir incidencia." };
+		}
+
+		revalidatePath("/intranet");
+		return { success: true, message: json.mensaje };
+	} catch (error) {
+		console.error("Error en reabrirIncidencia:", error);
+		return { success: false, message: "Error de conexión con el servidor." };
+	}
+}
+
 // ─── Alias de compatibilidad (usado en TerminateForm) ────────────────────────
 
 export const darDeBajaEmpleado = despedirEmpleado;
