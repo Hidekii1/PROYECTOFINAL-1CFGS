@@ -28,7 +28,7 @@ export interface ResultadoTransaccion<T = unknown> {
 
 export interface CredencialesLogin {
   username: string;
-  password?: string; // En un escenario real, manejar esto de forma segura
+  password?: string;
 }
 
 export interface MetricasDashboard {
