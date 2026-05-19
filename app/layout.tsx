@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
-import TickerBar from "@/components/layout/TickerBar";
 import EdCursor from "@/components/layout/EdCursor";
+import Footer from "@/components/layout/Footer";
+import Navbar from "@/components/layout/Navbar";
 import ScrollToTop from "@/components/layout/ScrollToTop";
+import TickerBar from "@/components/layout/TickerBar";
 import PageTransition from "@/components/transitions/PageTransition";
 
 const inter = Inter({
@@ -19,7 +19,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Cloudium Labs — Cloud sin fricción",
+  title: "Cloudium Labs",
   description:
     "Software empresarial para gestionar tus recursos en la nube — orquestación, observabilidad y FinOps en una sola plataforma. Desde Madrid, con cinco sedes en España.",
 };
@@ -41,9 +41,7 @@ export default function RootLayout({
           <TickerBar />
           <Navbar />
           <main className="relative">
-            <PageTransition>
-              {children}
-            </PageTransition>
+            <PageTransition>{children}</PageTransition>
           </main>
           <Footer />
         </div>
