@@ -1,9 +1,9 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { offices } from "@/data/site";
 import { FiArrowUpRight } from "react-icons/fi";
+import { offices } from "@/data/site";
 import SpainAndBaleares from "@/public/spainandbaleares.svg";
 
 export default function SpainMap({
@@ -78,7 +78,11 @@ export default function SpainMap({
 
         {/* Spain outline */}
         <image
-          href={typeof SpainAndBaleares === "string" ? SpainAndBaleares : SpainAndBaleares?.src || "/spainandbaleares.svg"}
+          href={
+            typeof SpainAndBaleares === "string"
+              ? SpainAndBaleares
+              : SpainAndBaleares?.src || "/spainandbaleares.svg"
+          }
           width="1000"
           height="800"
           opacity="0.35"

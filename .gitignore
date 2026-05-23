@@ -26,6 +26,7 @@
 
 # lock files
 package-lock.json
+pnpm-lock.yaml
 *.lock
 
 # debug
