@@ -13,7 +13,7 @@ export default function ReactivarEmpleadoForm() {
 			]}
 			action={reactivarEmpleado}
 			buttonLabel="Reactivar Empleado"
-			buttonColor="bg-teal-600 hover:bg-teal-700 active:bg-teal-800"
+			buttonVariant="primary"
 		/>
 	);
 }

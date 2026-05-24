@@ -204,6 +204,8 @@ export const team = [
     city: "Madrid",
     initials: "LB",
     accent: "#7c5cff",
+    image: "/images/1.webp",
+    imagePosition: "60%",
   },
   {
     name: "Hugo Salinas",
@@ -211,6 +213,8 @@ export const team = [
     city: "Madrid",
     initials: "HS",
     accent: "#22d3ee",
+    image: "/images/2.webp",
+    imagePosition: "65%",
   },
   {
     name: "Carla Ríos",
@@ -218,6 +222,7 @@ export const team = [
     city: "Valencia",
     initials: "CR",
     accent: "#ff5cb1",
+    image: "/images/3.webp",
   },
   {
     name: "Pablo Méndez",
@@ -225,6 +230,8 @@ export const team = [
     city: "Barcelona",
     initials: "PM",
     accent: "#c7ff5e",
+    image: "/images/4.webp",
+    imagePosition: "55%",
   },
   {
     name: "Naia Etxeberria",
@@ -232,6 +239,7 @@ export const team = [
     city: "Bilbao",
     initials: "NE",
     accent: "#ff8a3d",
+    image: "/images/5.webp",
   },
   {
     name: "Ricardo Llorente",
@@ -239,6 +247,7 @@ export const team = [
     city: "Sevilla",
     initials: "RL",
     accent: "#7c5cff",
+    image: "/images/6.webp",
   },
   {
     name: "Aitana Vidal",
@@ -246,6 +255,7 @@ export const team = [
     city: "Valencia",
     initials: "AV",
     accent: "#22d3ee",
+    image: "/images/7.webp",
   },
   {
     name: "Diego Otero",
@@ -253,6 +263,8 @@ export const team = [
     city: "Madrid",
     initials: "DO",
     accent: "#ff5cb1",
+    image: "/images/8.webp",
+    imagePosition: "60%",
   },
   {
     name: "Marina Calleja",
@@ -260,6 +272,7 @@ export const team = [
     city: "Madrid",
     initials: "MC",
     accent: "#c7ff5e",
+    image: "/images/9.webp",
   },
   {
     name: "Tomás Bauzá",
@@ -267,6 +280,8 @@ export const team = [
     city: "Barcelona",
     initials: "TB",
     accent: "#ff8a3d",
+    image: "/images/10.webp",
+    imagePosition: "80%",
   },
   {
     name: "Elena Pinedo",
@@ -274,6 +289,8 @@ export const team = [
     city: "Barcelona",
     initials: "EP",
     accent: "#7c5cff",
+    image: "/images/11.webp",
+    imagePosition: "70%",
   },
   {
     name: "Joel Tárrega",
@@ -281,6 +298,7 @@ export const team = [
     city: "Valencia",
     initials: "JT",
     accent: "#22d3ee",
+    image: "/images/12.webp",
   },
 ];
 

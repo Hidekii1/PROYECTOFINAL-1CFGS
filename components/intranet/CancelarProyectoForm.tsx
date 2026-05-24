@@ -15,7 +15,7 @@ export default function CancelarProyectoForm() {
 			]}
 			action={cancelarProyecto}
 			buttonLabel="Cancelar Proyecto"
-			buttonColor="bg-rose-600 hover:bg-rose-700 active:bg-rose-800"
+			buttonVariant="danger"
 		/>
 	);
 }

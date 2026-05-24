@@ -23,7 +23,7 @@ export default function PromocionPuestoForm() {
 			]}
 			action={promocionPuesto}
 			buttonLabel="Aplicar Promoción"
-			buttonColor="bg-purple-600 hover:bg-purple-700 active:bg-purple-800"
+			buttonVariant="primary"
 		/>
 	);
 }

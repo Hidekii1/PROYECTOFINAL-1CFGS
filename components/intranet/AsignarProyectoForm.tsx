@@ -15,7 +15,7 @@ export default function AsignarProyectoForm() {
 			]}
 			action={asignarProyecto}
 			buttonLabel="Asignar a Proyecto"
-			buttonColor="bg-sky-600 hover:bg-sky-700 active:bg-sky-800"
+			buttonVariant="primary"
 		/>
 	);
 }

@@ -1,10 +1,10 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import { useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { LuSearch, LuX, LuArrowUpRight } from "react-icons/lu";
-import { jobs } from "@/data/site";
+import { LuArrowUpRight, LuSearch, LuX } from "react-icons/lu";
 import ContactCta from "@/components/sections/ContactCta";
+import { jobs } from "@/data/site";
 
 export default function CarrerasPage() {
   const cities = useMemo(

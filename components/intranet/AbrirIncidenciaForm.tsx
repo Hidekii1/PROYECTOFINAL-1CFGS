@@ -24,7 +24,7 @@ export default function AbrirIncidenciaForm() {
 			]}
 			action={abrirIncidencia}
 			buttonLabel="Abrir Incidencia"
-			buttonColor="bg-amber-600 hover:bg-amber-700 active:bg-amber-800"
+			buttonVariant="primary"
 		/>
 	);
 }
