@@ -16,7 +16,7 @@ export default function InscripcionCursoForm() {
 			]}
 			action={inscripcionCurso}
 			buttonLabel="Inscribir"
-			buttonColor="bg-cyan-600 hover:bg-cyan-700 active:bg-cyan-800"
+			buttonVariant="primary"
 		/>
 	);
 }

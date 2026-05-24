@@ -14,6 +14,7 @@ import {
 } from "react-icons/fi";
 import { cerrarSesion } from "@/app/actions/intranet";
 import type { MetricasDashboard } from "@/types/intranet";
+import AdminPanel from "./AdminPanel";
 import Directory from "./Directory";
 import OperationsPanel from "./OperationsPanel";
 
@@ -21,7 +22,7 @@ interface DashboardClientProps {
   metrics: MetricasDashboard | null;
 }
 
-type Tab = "dashboard" | "directory" | "operations";
+type Tab = "dashboard" | "directory" | "operations" | "admin";
 type MenuItem = { id: Tab; label: string; icon: React.ReactNode };
 
 function SidebarContent({
@@ -199,6 +200,11 @@ export default function DashboardClient({ metrics }: DashboardClientProps) {
       label: "Operaciones",
       icon: <FiSettings className="w-5 h-5" />,
     },
+    {
+      id: "admin",
+      label: "Administración",
+      icon: <FiActivity className="w-5 h-5" />,
+    },
   ] as const;
 
   return (
@@ -288,6 +294,11 @@ export default function DashboardClient({ metrics }: DashboardClientProps) {
         {activeTab === "operations" && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
             <OperationsPanel />
+          </motion.div>
+        )}
+        {activeTab === "admin" && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+            <AdminPanel />
           </motion.div>
         )}
       </main>

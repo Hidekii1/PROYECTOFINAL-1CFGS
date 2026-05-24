@@ -14,7 +14,7 @@ export default function ReabrirIncidenciaForm() {
 			]}
 			action={reabrirIncidencia}
 			buttonLabel="Reabrir Incidencia"
-			buttonColor="bg-red-600 hover:bg-red-700 active:bg-red-800"
+			buttonVariant="danger"
 		/>
 	);
 }

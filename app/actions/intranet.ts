@@ -642,3 +642,192 @@ export async function reabrirIncidencia(
 // ─── Alias de compatibilidad (usado en TerminateForm) ────────────────────────
 
 export const darDeBajaEmpleado = despedirEmpleado;
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// BLOQUE D: SEGURIDAD DCL
+// ═══════════════════════════════════════════════════════════════════════════════
+
+export async function crearRoles(): Promise<ResultadoTransaccion> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/seguridad/crear-roles`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+    });
+    const json = await res.json();
+    if (!res.ok) {
+      return { success: false, message: json.mensaje || json.error || "Error al crear roles." };
+    }
+    return { success: true, message: "Roles y privilegios creados correctamente.", data: json.datos };
+  } catch (error) {
+    console.error("Error en crearRoles:", error);
+    return { success: false, message: "Error de conexión con el servidor." };
+  }
+}
+
+export async function crearUsuarios(): Promise<ResultadoTransaccion> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/seguridad/crear-usuarios`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+    });
+    const json = await res.json();
+    if (!res.ok) {
+      return { success: false, message: json.mensaje || json.error || "Error al crear usuarios." };
+    }
+    return { success: true, message: "Usuarios corporativos creados.", data: json.datos };
+  } catch (error) {
+    console.error("Error en crearUsuarios:", error);
+    return { success: false, message: "Error de conexión con el servidor." };
+  }
+}
+
+export async function verificarPrivilegios(): Promise<ResultadoTransaccion> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/seguridad/verificar-privilegios`, { cache: "no-store" });
+    const json = await res.json();
+    if (!res.ok) {
+      return { success: false, message: json.mensaje || "Error al verificar." };
+    }
+    return { success: true, message: "Privilegios obtenidos.", data: json.datos };
+  } catch (error) {
+    console.error("Error en verificarPrivilegios:", error);
+    return { success: false, message: "Error de conexión con el servidor." };
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// BLOQUE E: BACKUP, RESTAURACIÓN Y EXPORTACIÓN
+// ═══════════════════════════════════════════════════════════════════════════════
+
+export async function realizarBackup(): Promise<ResultadoTransaccion> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/backup/completo`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+    });
+    const json = await res.json();
+    if (!res.ok) {
+      return { success: false, message: json.mensaje || json.error || "Error en backup." };
+    }
+    return { success: true, message: "Backup realizado exitosamente.", data: json.datos };
+  } catch (error) {
+    console.error("Error en realizarBackup:", error);
+    return { success: false, message: "Error de conexión con el servidor." };
+  }
+}
+
+export async function restaurarBD(): Promise<ResultadoTransaccion> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/backup/restaurar`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+    });
+    const json = await res.json();
+    if (!res.ok) {
+      return { success: false, message: json.mensaje || json.error || "Error en restauración." };
+    }
+    return { success: true, message: "Base de datos restaurada.", data: json.datos };
+  } catch (error) {
+    console.error("Error en restaurarBD:", error);
+    return { success: false, message: "Error de conexión con el servidor." };
+  }
+}
+
+export async function listarBackups(): Promise<unknown[]> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/backup/listar`, { cache: "no-store" });
+    const json = await res.json();
+    return (json.datos ?? []) as unknown[];
+  } catch (error) {
+    console.error("Error en listarBackups:", error);
+    return [];
+  }
+}
+
+export async function exportarCSV(tipo: "empleados" | "salarios" | "equipos"): Promise<string> {
+  try {
+    const mapa = { empleados: "empleados-csv", salarios: "salarios-csv", equipos: "equipos-csv" };
+    const res = await fetch(`${API_BASE_URL}/exportar/${mapa[tipo]}`, { cache: "no-store" });
+    if (!res.ok) throw new Error("Error al exportar");
+    return await res.text();
+  } catch (error) {
+    console.error("Error en exportarCSV:", error);
+    return "";
+  }
+}
+
+export async function exportarJSON(tipo: "empleados" | "proyectos"): Promise<unknown[]> {
+  try {
+    const mapa = { empleados: "empleados-json", proyectos: "proyectos-json" };
+    const res = await fetch(`${API_BASE_URL}/exportar/${mapa[tipo]}`, { cache: "no-store" });
+    const json = await res.json();
+    return (json.datos ?? []) as unknown[];
+  } catch (error) {
+    console.error("Error en exportarJSON:", error);
+    return [];
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// BLOQUE F: CONCURRENCIA Y AISLAMIENTO
+// ═══════════════════════════════════════════════════════════════════════════════
+
+export async function obtenerConfigConcurrencia(): Promise<ResultadoTransaccion> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/concurrencia/configuracion`, { cache: "no-store" });
+    const json = await res.json();
+    if (!res.ok) {
+      return { success: false, message: "Error al obtener configuración." };
+    }
+    return { success: true, message: "OK", data: json.datos };
+  } catch (error) {
+    console.error("Error en obtenerConfigConcurrencia:", error);
+    return { success: false, message: "Error de conexión con el servidor." };
+  }
+}
+
+export async function obtenerEstadoBloqueos(): Promise<ResultadoTransaccion> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/concurrencia/estado-bloqueos`, { cache: "no-store" });
+    const json = await res.json();
+    if (!res.ok) {
+      return { success: false, message: "Error al obtener bloqueos." };
+    }
+    return { success: true, message: "OK", data: json.datos };
+  } catch (error) {
+    console.error("Error en obtenerEstadoBloqueos:", error);
+    return { success: false, message: "Error de conexión." };
+  }
+}
+
+export async function demostrarBloqueo(id_empleado: number): Promise<ResultadoTransaccion> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/concurrencia/demo-bloqueo`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id_empleado }),
+    });
+    const json = await res.json();
+    if (!res.ok) {
+      return { success: false, message: json.mensaje || json.error || "Error en demostración." };
+    }
+    return { success: true, message: "Bloqueo demostrado correctamente.", data: json.datos };
+  } catch (error) {
+    console.error("Error en demostrarBloqueo:", error);
+    return { success: false, message: "Error de conexión." };
+  }
+}
+
+export async function obtenerInformeConcurrencia(): Promise<ResultadoTransaccion> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/concurrencia/informe`, { cache: "no-store" });
+    const json = await res.json();
+    if (!res.ok) {
+      return { success: false, message: "Error al obtener informe." };
+    }
+    return { success: true, message: "OK", data: json.datos };
+  } catch (error) {
+    console.error("Error en obtenerInformeConcurrencia:", error);
+    return { success: false, message: "Error de conexión." };
+  }
+}
